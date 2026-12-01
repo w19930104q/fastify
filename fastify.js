@@ -34,6 +34,7 @@ const {
   kGenReqId,
   kErrorHandlerAlreadySet,
   kHandlerTimeout,
+  kPrivateDecorations,
   kLogController
 } = require('./lib/symbols.js')
 
@@ -200,6 +201,7 @@ function fastify (serverOptions) {
     [kPluginNameChain]: ['fastify'],
     [kAvvioBoot]: null,
     [kGenReqId]: genReqId,
+    [kPrivateDecorations]: new Map(),
     // routing method
     routing: httpHandler,
     // routes shorthand methods
@@ -297,6 +299,10 @@ function fastify (serverOptions) {
     hasRequestDecorator: decorator.existRequest,
     hasReplyDecorator: decorator.existReply,
     getDecorator: decorator.getInstanceDecorator,
+    clearPrivateDecorations: function () {
+      decorator.clearPrivateDecorations(this)
+      return this
+    },
     addHttpMethod,
     // fake http injection
     inject,
